@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="layout">
+
+    <!-- ✅ Overlay for mobile (click to close sidebar) -->
+    <div class="overlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Sidebar Navigation">
+      <div class="logo">Hani's Dashboard</div>
+      <ul class="menu">
+        <li><a href="#" class="active"><i class="fas fa-home"></i> <span>Home</span></a></li>
+        <li><a href="#"><i class="fas fa-chart-line"></i> <span>Analytics</span></a></li>
+        <li><a href="#"><i class="fas fa-users"></i> <span>Users</span></a></li>
+        <li><a href="#"><i class="fas fa-cog"></i> <span>Settings</span></a></li>
+      </ul>
+      <button class="toggle-btn" aria-label="Collapse Sidebar"><i class="fas fa-angle-left"></i></button>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main">
+      <!-- Navbar -->
+      <nav class="navbar">
+        <button class="hamburger" aria-label="Open Sidebar"><i class="fas fa-bars"></i></button>
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search users..." aria-label="Search Users">
+          <i class="fas fa-search"></i>
+        </div>
+        <div class="nav-icons">
+          <i class="fas fa-bell" aria-label="Notifications"></i>
+          <img src="assets/Avatar.jpg" alt="Profile" class="avatar">
+          <button id="modeToggle" class="mode-btn" aria-label="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+        </div>
+      </nav>
+
+      <!-- Stats Cards -->
+      <section class="cards">
+        <div class="card"><i class="fas fa-user"></i> Total Users <h2>1,250</h2></div>
+        <div class="card"><i class="fas fa-dollar-sign"></i> Sales <h2>$8,430</h2></div>
+        <div class="card"><i class="fas fa-coins"></i> Revenue <h2>$12,500</h2></div>
+        <div class="card"><i class="fas fa-briefcase"></i> Projects <h2>18</h2></div>
+      </section>
+
+      <!-- Chart Section -->
+      <section class="chart">
+        <h3>Sales Overview</h3>
+        <canvas id="salesChart"></canvas>
+      </section>
+
+      <!-- Table Section -->
+      <section class="table">
+        <h3>User List</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th><th>Email</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="userTable">
+            <tr><td>Amna Sheikh</td><td>amna123@gmail.com</td><td><i class="fas fa-check-circle" style="color:green;"></i> Active</td></tr>
+            <tr><td>Reeha Khan</td><td>reeha56@gmail.com</td><td><i class="fas fa-times-circle" style="color:red;"></i> Inactive</td></tr>
+            <tr><td>Hamna Malik</td><td>malikHamna34@example.com</td><td><i class="fas fa-check-circle" style="color:green;"></i> Active</td></tr>
+            <tr><td>Ali Raza</td><td>ali.raza@example.com</td><td><i class="fas fa-check-circle" style="color:green;"></i> Active</td></tr>
+            <tr><td>Sana Qureshi</td><td>sana.q@example.com</td><td><i class="fas fa-times-circle" style="color:red;"></i> Inactive</td></tr>
+          </tbody>
+        </table>
+        <div class="pagination">
+          <button id="prevPage">Previous</button>
+          <span id="pageInfo"></span>
+          <button id="nextPage">Next</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
